@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="OneGRC Emblem">
+  <title>OneGRC Emblem (color-light)</title>
+  <g id="emblem">
+    <path id="segment-governance" d="M 8.071 71.235 A 47.000 47.000 0 0 1 47.516 3.066 L 54.672 13.750 L 47.382 24.635 A 25.500 25.500 0 0 0 26.794 60.571 L 13.743 59.701 Z" fill="#0B162C"/>
+    <path id="segment-risk" d="M 52.575 3.071 A 47.000 47.000 0 0 1 91.888 71.316 L 79.057 72.172 L 73.276 60.416 A 25.500 25.500 0 0 0 52.449 24.618 L 59.728 13.750 Z" fill="#1D5FD6"/>
+    <path id="segment-control" d="M 89.355 75.695 A 47.000 47.000 0 0 1 10.595 75.618 L 16.270 64.078 L 29.342 64.950 A 25.500 25.500 0 0 0 70.757 64.812 L 76.530 76.549 Z" fill="#38BDF8"/>
+    <rect id="core-node" x="42.5" y="42.5" width="15.0" height="15.0" fill="#0B162C"/>
+  </g>
+</svg>

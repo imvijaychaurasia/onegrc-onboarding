@@ -1,0 +1,42 @@
+/* OneGRC Brand & UI Semantic Tokens — v4.0 */
+:root {
+  /* Brand & Frame */
+  --onegrc-navy-900: #0B162C;
+  --onegrc-navy-800: #142B4A;
+  --onegrc-brand-600: #1D5FD6;
+  --onegrc-brand-500: #2563EB;
+  --onegrc-brand-50: #EEF4FF;
+  --onegrc-cyan-300: #38BDF8;
+
+  /* Light Surfaces & Text */
+  --onegrc-canvas: #F3F6FB;
+  --onegrc-surface: #FFFFFF;
+  --onegrc-border: #D5DFEC;
+  --onegrc-text: #0F172A;
+  --onegrc-text-muted: #475569;
+
+  /* Severity Scale */
+  --onegrc-severity-critical: #B42318;
+  --onegrc-severity-high: #D9480F;
+  --onegrc-severity-medium: #B4690E;
+  --onegrc-severity-low: #1E6FB8;
+  --onegrc-severity-info: #64748B;
+
+  /* Verdict States */
+  --onegrc-verdict-pass: #06603B;
+  --onegrc-verdict-fail: #991B1B;
+  --onegrc-verdict-error: #6D28D9;
+  --onegrc-verdict-not-measured: #334155;
+
+  /* Typography */
+  --onegrc-font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  --onegrc-font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+}
+
+:root[data-theme="dark"] {
+  --onegrc-canvas: #091224;
+  --onegrc-surface: #0F1C34;
+  --onegrc-border: #1E3152;
+  --onegrc-text: #F1F5F9;
+  --onegrc-text-muted: #94A3B8;
+}
