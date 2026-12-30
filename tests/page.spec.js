@@ -80,7 +80,7 @@ test("every question can be answered, and every answer arrives", async ({ page }
     if (!await page.locator(`nav a[href="#/part/${g.id}"]`).count()) continue;
     await go(page, g.id);
     /* Every option of a "many" is ticked, so all branches behind it open; a "one" takes the choice that opens the most. */
-    const one = { industry: "bank", deployment: "installed", hosting: "both", residency: "yes", regions: "some", reporting: "yes" };
+    const one = { industry: "bank", deployment: "installed", hosting: "both", residency: "yes", regions: "some", reporting: "yes", audit_cycle: "own" };
     for (const q of g.questions) {
       if (!await at(page, q.id).count()) { want[q.id] = null; continue; }
       if (q.type === "one") { const v = one[q.id] || q.options[0].value; await pick(page, q.id, v); want[q.id] = v; }
@@ -232,6 +232,32 @@ test("the keyboard alone, from the start to a file", async ({ page }) => {
   await tabTo(".row .main"); await page.keyboard.press("Enter"); await expect(page.locator("h1")).toHaveText(DEF.groups[1].title);
   await page.evaluate(() => document.querySelector("nav a[href='#/finish']").focus()); await page.keyboard.press("Enter"); await expect(page.locator("h1")).toHaveText(T.review_title);
   await tabTo(".row .main", 300); const d = page.waitForEvent("download"); await page.keyboard.press("Enter"); expect((await d).suggestedFilename()).toMatch(/^onegrc-onboarding-keys-ltd-.*csv$/);
+});
+
+test("a file saved with version 1 opens whole, and the page says nothing wrong", async ({ page }) => {
+  const by = { by: 0, at: "2026-12-29T16:00:00Z" }, old = { legal_name: { v: "Old Ltd", ...by }, laptops_windows: { u: true, ...by }, frameworks: { v: ["soc2"], ...by }, next_audit_date: { v: "2027-02-01", ...by }, reporting: { v: "yes", ...by }, reporting_which: { v: "CERT-In, 6 hours", ...by }, frequency: { v: "daily", ...by }, other: { v: "Hello", ...by }, news_releases: { v: true, ...by } };
+  await page.goto(URL0);
+  await page.locator("input[type=file]").setInputFiles({ name: "x.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify({ format: "onegrc-onboarding", version: "1", saved: by.at, people: [{ name: "Asha Rao", role: "Founder", email: "asha@example.com" }], answers: old })) });
+  await expect(page.locator(".note")).toContainText("Asha Rao"); await expect(page.locator(".note.bad")).toHaveCount(0);
+  await iAm(page, ["Asha Rao", "Founder", "asha@example.com"]); await page.locator('nav a[href="#/finish"]').click();
+  await expect(page.locator(".note.bad")).toHaveCount(0); await expect(page.locator(".note")).toContainText(Q.fiscal_year.label);
+  const rows = Object.fromEntries(readCsv((await get(page, T.download_csv)).text).map(r => [r[1], r[4]]));
+  expect(rows).toMatchObject({ form: DEF.version, legal_name: "Old Ltd", laptops_windows: "unknown", frameworks: "soc2", next_audit_date: "2027-02-01", reporting_which: "CERT-In, 6 hours", frequency: "daily", other: "Hello", news_releases: "yes", fiscal_year: "" });
+});
+
+test("the period of an audit is asked only when it is not the financial year", async ({ page }) => {
+  await begin(page); await go(page, "frameworks"); await expect(at(page, "audit_from")).toHaveCount(0);
+  await pick(page, "audit_cycle", "own"); await expect(at(page, "audit_from")).toBeVisible(); await expect(at(page, "audit_to")).toBeVisible();
+  await pick(page, "audit_cycle", "yes"); await expect(at(page, "audit_from")).toHaveCount(0); await expect(at(page, "audit_to")).toHaveCount(0);
+});
+
+test("on a wide screen the page has the same space left and right", async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1000 });
+  const sides = (from, to) => page.evaluate(([a, b]) => [document.querySelector(a).getBoundingClientRect().left, document.documentElement.clientWidth - document.querySelector(b).getBoundingClientRect().right], [from, to]);
+  const same = async (from, to) => { const [l, r] = await sides(from, to); expect(l).toBeGreaterThan(300); expect(Math.abs(l - r)).toBeLessThanOrEqual(1); return l; };
+  await page.goto(URL0); await same("main", "main"); if (process.env.PICS) await page.screenshot({ path: process.env.PICS + "/7-wide-start.png" });
+  await begin(page); const l = await same("nav", "main"); expect(Math.abs((await sides("header img", "main"))[0] - l)).toBeLessThanOrEqual(1);
+  if (process.env.PICS) await page.screenshot({ path: process.env.PICS + "/7-wide-part.png" });
 });
 
 for (const theme of ["light", "dark"]) for (const width of [1280, 320]) test(`${theme}, ${width} px: readable, nothing wider than the page`, async ({ page }) => {
