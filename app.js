@@ -113,9 +113,10 @@
 
   /* Start */
   function start() {
-    var draft = readDraft(), privacy = [];
+    var draft = readDraft(), privacy = [], all = L.questions(DEF), must = all.filter(function (q) { return q.required; });
+    var count = say("start_count", { all: all.length, least: must.filter(function (q) { return !q.show; }).length, most: must.length });
     W.privacy.forEach(function (x) { privacy.push(p(x)); });
-    show([h1(say("title")), note(), p(say("lead"), "lead"), el("ul", {}, W.start.map(function (t) { return el("li", { text: t }); })),
+    show([h1(say("title")), note(), p(say("lead"), "lead"), el("ul", {}, [count].concat(W.start).map(function (t) { return el("li", { text: t }); })),
       el("div", { class: "note" }, [p(say("local")), p(say("shared_computer"))]),
       el("div", { class: "row" }, [
         el("button", { type: "button", class: "main", text: say(draft ? "go_on" : "start_button"), onclick: function () {

@@ -1,6 +1,6 @@
 /* Made by make.js from content.json and words.json. Change those. */
 window.ONB = {
- "version": "2",
+ "version": "3",
  "groups": [
   {
    "id": "company",
@@ -626,6 +626,126 @@ window.ONB = {
       }
      ],
      "number": "2.10"
+    },
+    {
+     "id": "onegrc_name",
+     "label": "Under which name should your people open OneGRC?",
+     "help": "If we host OneGRC for you: a name under onegrc.in. The certificate is included and we renew it. A name under your own domain is planned there and not available yet. If OneGRC runs on your own server: a name under your own domain, for example onegrc.example.com.",
+     "type": "one",
+     "required": false,
+     "show": null,
+     "use": "Your people type this name, and the links in our mails lead to it.",
+     "who": "IT lead",
+     "options": [
+      {
+       "value": "onegrc",
+       "label": "A name under onegrc.in"
+      },
+      {
+       "value": "own",
+       "label": "A name under our own domain"
+      },
+      {
+       "value": "unsure",
+       "label": "Not sure, please advise us"
+      }
+     ],
+     "number": "2.11"
+    },
+    {
+     "id": "onegrc_name_wish",
+     "label": "Which name would you like?",
+     "help": "A wish is enough. We confirm the name with you before the start.",
+     "type": "text",
+     "required": false,
+     "show": {
+      "any": [
+       {
+        "q": "onegrc_name",
+        "has": [
+         "onegrc",
+         "own"
+        ]
+       }
+      ]
+     },
+     "use": "We plan the address with you.",
+     "who": "IT lead",
+     "number": "2.12"
+    },
+    {
+     "id": "onegrc_cert",
+     "label": "Which certificate will you use for it?",
+     "help": "We recommend a certificate for this one name, not a wildcard. The name must stand among its alternative names (SAN). Have the certificate with its full chain, the key and the authority's root certificate ready as PEM files on your server, and send us none of them. OneGRC on your own server does not renew the certificate by itself, so note its last day. If people reach the server only from inside, your company's own authority is often the simplest.",
+     "type": "one",
+     "required": false,
+     "show": {
+      "any": [
+       {
+        "q": "onegrc_name",
+        "has": [
+         "own"
+        ]
+       },
+       {
+        "q": "deployment",
+        "has": [
+         "installed"
+        ]
+       }
+      ]
+     },
+     "use": "Browsers warn your people if they do not trust the certificate.",
+     "who": "IT lead",
+     "options": [
+      {
+       "value": "public",
+       "label": "One that we buy from a public authority"
+      },
+      {
+       "value": "letsencrypt",
+       "label": "Let's Encrypt"
+      },
+      {
+       "value": "company",
+       "label": "One from our company's own authority"
+      },
+      {
+       "value": "wildcard",
+       "label": "A wildcard certificate that we have"
+      },
+      {
+       "value": "unsure",
+       "label": "None yet, please advise us"
+      }
+     ],
+     "number": "2.13"
+    },
+    {
+     "id": "dns_contact",
+     "label": "Who can create a DNS record for this name?",
+     "help": "A name, a team or a company.",
+     "type": "text",
+     "required": false,
+     "show": {
+      "any": [
+       {
+        "q": "onegrc_name",
+        "has": [
+         "own"
+        ]
+       },
+       {
+        "q": "deployment",
+        "has": [
+         "installed"
+        ]
+       }
+      ]
+     },
+     "use": "The name works only after this record is there.",
+     "who": "IT lead",
+     "number": "2.14"
     }
    ],
    "number": "2"
@@ -1043,6 +1163,27 @@ window.ONB = {
      "number": "3.16"
     },
     {
+     "id": "netmodels",
+     "label": "Which models, if you have a list?",
+     "help": "One on each line, for example FortiGate 100F or Cisco Catalyst 9200.",
+     "type": "longtext",
+     "required": false,
+     "show": {
+      "any": [
+       {
+        "q": "hosting",
+        "has": [
+         "own",
+         "both"
+        ]
+       }
+      ]
+     },
+     "use": "It helps us to plan how OneGRC reads them.",
+     "who": "Network lead",
+     "number": "3.17"
+    },
+    {
      "id": "snmp",
      "label": "Can your network devices use SNMP version 3?",
      "help": "",
@@ -1079,7 +1220,7 @@ window.ONB = {
        "label": "Not sure"
       }
      ],
-     "number": "3.17"
+     "number": "3.18"
     },
     {
      "id": "collector_host",
@@ -1114,7 +1255,7 @@ window.ONB = {
        "label": "Not sure"
       }
      ],
-     "number": "3.18"
+     "number": "3.19"
     },
     {
      "id": "virtualisation",
@@ -1162,7 +1303,7 @@ window.ONB = {
        "label": "None"
       }
      ],
-     "number": "3.19"
+     "number": "3.20"
     }
    ],
    "number": "3"
@@ -1234,6 +1375,67 @@ window.ONB = {
      "number": "4.5"
     },
     {
+     "id": "device_models",
+     "label": "Makers and models of your computers and servers, if you have a list",
+     "help": "One on each line, for example Dell Latitude 5450, MacBook Air or Dell PowerEdge R660.",
+     "type": "longtext",
+     "required": false,
+     "show": null,
+     "use": "It helps us to recognise your devices in the first scan.",
+     "who": "IT lead",
+     "number": "4.6"
+    },
+    {
+     "id": "other_devices",
+     "label": "Which other devices are in your networks?",
+     "help": "",
+     "type": "many",
+     "required": false,
+     "show": null,
+     "use": "It helps us to plan the first look at your networks.",
+     "who": "IT lead",
+     "options": [
+      {
+       "value": "printers",
+       "label": "Printers"
+      },
+      {
+       "value": "mobile",
+       "label": "Phones and tablets"
+      },
+      {
+       "value": "deskphones",
+       "label": "Desk phones"
+      },
+      {
+       "value": "cameras",
+       "label": "Cameras and door systems"
+      },
+      {
+       "value": "storage",
+       "label": "Network storage"
+      },
+      {
+       "value": "machines",
+       "label": "Machines and sensors"
+      },
+      {
+       "value": "tills",
+       "label": "Cash registers"
+      },
+      {
+       "value": "other",
+       "label": "Other",
+       "other": true
+      },
+      {
+       "value": "none",
+       "label": "None of these"
+      }
+     ],
+     "number": "4.7"
+    },
+    {
      "id": "tools",
      "label": "Which of these do you already use?",
      "help": "",
@@ -1264,7 +1466,7 @@ window.ONB = {
        "label": "None of these"
       }
      ],
-     "number": "4.6"
+     "number": "4.8"
     },
     {
      "id": "tools_names",
@@ -1287,7 +1489,7 @@ window.ONB = {
      },
      "use": "We tell you what OneGRC does beside them.",
      "who": "IT or security lead",
-     "number": "4.7"
+     "number": "4.9"
     }
    ],
    "number": "4"
@@ -1403,6 +1605,351 @@ window.ONB = {
      "number": "5.4"
     },
     {
+     "id": "registrar",
+     "label": "Where did you buy your domains?",
+     "help": "",
+     "type": "many",
+     "required": false,
+     "show": null,
+     "use": "It helps us to plan who does what at the start.",
+     "who": "IT lead",
+     "options": [
+      {
+       "value": "route53",
+       "label": "Amazon Route 53"
+      },
+      {
+       "value": "bigrock",
+       "label": "BigRock"
+      },
+      {
+       "value": "cloudflare",
+       "label": "Cloudflare"
+      },
+      {
+       "value": "godaddy",
+       "label": "GoDaddy"
+      },
+      {
+       "value": "hostinger",
+       "label": "Hostinger"
+      },
+      {
+       "value": "namecheap",
+       "label": "Namecheap"
+      },
+      {
+       "value": "squarespace",
+       "label": "Squarespace"
+      },
+      {
+       "value": "other",
+       "label": "Other",
+       "other": true
+      },
+      {
+       "value": "unsure",
+       "label": "Not sure"
+      }
+     ],
+     "number": "5.5"
+    },
+    {
+     "id": "dns_host",
+     "label": "Who runs the DNS of your domains?",
+     "help": "",
+     "type": "many",
+     "required": false,
+     "show": null,
+     "use": "You prove with a DNS record that a domain is yours.",
+     "who": "IT lead",
+     "options": [
+      {
+       "value": "same",
+       "label": "The same company"
+      },
+      {
+       "value": "akamai",
+       "label": "Akamai"
+      },
+      {
+       "value": "route53",
+       "label": "Amazon Route 53"
+      },
+      {
+       "value": "azure",
+       "label": "Azure DNS"
+      },
+      {
+       "value": "bigrock",
+       "label": "BigRock"
+      },
+      {
+       "value": "cloudflare",
+       "label": "Cloudflare"
+      },
+      {
+       "value": "godaddy",
+       "label": "GoDaddy"
+      },
+      {
+       "value": "gcp",
+       "label": "Google Cloud DNS"
+      },
+      {
+       "value": "hostinger",
+       "label": "Hostinger"
+      },
+      {
+       "value": "namecheap",
+       "label": "Namecheap"
+      },
+      {
+       "value": "own",
+       "label": "Our own servers"
+      },
+      {
+       "value": "other",
+       "label": "Other",
+       "other": true
+      },
+      {
+       "value": "unsure",
+       "label": "Not sure"
+      }
+     ],
+     "number": "5.6"
+    },
+    {
+     "id": "web_hosting",
+     "label": "Where do your websites run?",
+     "help": "",
+     "type": "many",
+     "required": false,
+     "show": null,
+     "use": "It helps us to plan the scans from outside.",
+     "who": "IT lead",
+     "options": [
+      {
+       "value": "aws",
+       "label": "Amazon Web Services"
+      },
+      {
+       "value": "bigrock",
+       "label": "BigRock"
+      },
+      {
+       "value": "godaddy",
+       "label": "GoDaddy"
+      },
+      {
+       "value": "gcp",
+       "label": "Google Cloud"
+      },
+      {
+       "value": "hostinger",
+       "label": "Hostinger"
+      },
+      {
+       "value": "azure",
+       "label": "Microsoft Azure"
+      },
+      {
+       "value": "namecheap",
+       "label": "Namecheap"
+      },
+      {
+       "value": "own",
+       "label": "Our own servers"
+      },
+      {
+       "value": "other",
+       "label": "Other",
+       "other": true
+      },
+      {
+       "value": "none",
+       "label": "We have no website"
+      },
+      {
+       "value": "unsure",
+       "label": "Not sure"
+      }
+     ],
+     "number": "5.7"
+    },
+    {
+     "id": "cert_source",
+     "label": "Where do your certificates come from?",
+     "help": "The certificates of your websites and services. Send us no key file, no password and no login of a provider: we never ask for them.",
+     "type": "many",
+     "required": false,
+     "show": null,
+     "use": "It helps us to plan.",
+     "who": "IT lead",
+     "options": [
+      {
+       "value": "digicert",
+       "label": "DigiCert"
+      },
+      {
+       "value": "globalsign",
+       "label": "GlobalSign"
+      },
+      {
+       "value": "godaddy",
+       "label": "GoDaddy"
+      },
+      {
+       "value": "letsencrypt",
+       "label": "Let's Encrypt"
+      },
+      {
+       "value": "namecheap",
+       "label": "Namecheap"
+      },
+      {
+       "value": "sectigo",
+       "label": "Sectigo"
+      },
+      {
+       "value": "cloud",
+       "label": "Our cloud provider"
+      },
+      {
+       "value": "company",
+       "label": "Our own authority"
+      },
+      {
+       "value": "other",
+       "label": "Other",
+       "other": true
+      },
+      {
+       "value": "unsure",
+       "label": "Not sure"
+      }
+     ],
+     "number": "5.8"
+    },
+    {
+     "id": "cert_renewal",
+     "label": "How are they renewed?",
+     "help": "",
+     "type": "one",
+     "required": false,
+     "show": null,
+     "use": "A renewal by hand is easily forgotten. It helps us to plan.",
+     "who": "IT lead",
+     "options": [
+      {
+       "value": "auto",
+       "label": "By themselves"
+      },
+      {
+       "value": "hand",
+       "label": "By hand"
+      },
+      {
+       "value": "both",
+       "label": "Both"
+      },
+      {
+       "value": "unsure",
+       "label": "Not sure"
+      }
+     ],
+     "number": "5.9"
+    },
+    {
+     "id": "front",
+     "label": "Does something stand in front of your websites?",
+     "help": "For example a content delivery network or a web application firewall.",
+     "type": "many",
+     "required": false,
+     "show": null,
+     "use": "It can block a scan, so we plan for it.",
+     "who": "IT or network lead",
+     "options": [
+      {
+       "value": "akamai",
+       "label": "Akamai"
+      },
+      {
+       "value": "aws",
+       "label": "AWS CloudFront or WAF"
+      },
+      {
+       "value": "azure",
+       "label": "Azure Front Door"
+      },
+      {
+       "value": "cloudflare",
+       "label": "Cloudflare"
+      },
+      {
+       "value": "gcp",
+       "label": "Google Cloud Armor"
+      },
+      {
+       "value": "other",
+       "label": "Other",
+       "other": true
+      },
+      {
+       "value": "none",
+       "label": "Nothing"
+      },
+      {
+       "value": "unsure",
+       "label": "Not sure"
+      }
+     ],
+     "number": "5.10"
+    },
+    {
+     "id": "mail_provider",
+     "label": "Who runs your company mail?",
+     "help": "",
+     "type": "one",
+     "required": false,
+     "show": null,
+     "use": "It helps us to plan.",
+     "who": "IT lead",
+     "options": [
+      {
+       "value": "godaddy",
+       "label": "GoDaddy"
+      },
+      {
+       "value": "google",
+       "label": "Google Workspace"
+      },
+      {
+       "value": "m365",
+       "label": "Microsoft 365"
+      },
+      {
+       "value": "zoho",
+       "label": "Zoho"
+      },
+      {
+       "value": "own",
+       "label": "Our own server"
+      },
+      {
+       "value": "other",
+       "label": "Other",
+       "other": true
+      },
+      {
+       "value": "unsure",
+       "label": "Not sure"
+      }
+     ],
+     "number": "5.11"
+    },
+    {
      "id": "webapps",
      "label": "Number of websites and web services that customers use",
      "help": "",
@@ -1412,7 +1959,7 @@ window.ONB = {
      "use": "It tells us which size you need.",
      "who": "Engineering lead",
      "min": 0,
-     "number": "5.5"
+     "number": "5.12"
     },
     {
      "id": "publicips",
@@ -1424,7 +1971,7 @@ window.ONB = {
      "use": "It tells us which size you need.",
      "who": "Network lead",
      "min": 0,
-     "number": "5.6"
+     "number": "5.13"
     }
    ],
    "number": "5"
@@ -2450,8 +2997,9 @@ window.ONB = {
   "copy_failed": "The browser did not allow it. Select the text and copy it yourself.",
   "title": "OneGRC: questions before we start",
   "lead": "Your answers tell us which size and which setup you need.",
+  "start_count": "The page has {all} questions. Only {least} must be answered, or up to {most}, depending on your answers. The rest may stay empty.",
   "start": [
-   "There are ten short parts. You can stop and go on later, and questions that do not concern you are left out as you answer. A missing number is a question that does not concern you.",
+   "There are ten parts. You can stop and go on later, and questions that do not concern you are left out as you answer. A missing number is a question that does not concern you.",
    "You do not have to know everything. Fill in what you know, save the file and send it to a colleague, who opens it here and goes on.",
    "Never write a password, a key or a token on this page. We do not need one for any question here.",
    "We also ask about systems that OneGRC cannot read today. If you name one, we tell you so."

@@ -24,8 +24,9 @@
  "copy_failed": "The browser did not allow it. Select the text and copy it yourself.",
  "title": "OneGRC: questions before we start",
  "lead": "Your answers tell us which size and which setup you need.",
+ "start_count": "The page has {all} questions. Only {least} must be answered, or up to {most}, depending on your answers. The rest may stay empty.",
  "start": [
-  "There are ten short parts. You can stop and go on later, and questions that do not concern you are left out as you answer. A missing number is a question that does not concern you.",
+  "There are ten parts. You can stop and go on later, and questions that do not concern you are left out as you answer. A missing number is a question that does not concern you.",
   "You do not have to know everything. Fill in what you know, save the file and send it to a colleague, who opens it here and goes on.",
   "Never write a password, a key or a token on this page. We do not need one for any question here.",
   "We also ask about systems that OneGRC cannot read today. If you name one, we tell you so."
