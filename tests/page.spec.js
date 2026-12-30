@@ -80,7 +80,7 @@ test("every question can be answered, and every answer arrives", async ({ page }
     if (!await page.locator(`nav a[href="#/part/${g.id}"]`).count()) continue;
     await go(page, g.id);
     /* Every option of a "many" is ticked, so all branches behind it open; a "one" takes the choice that opens the most. */
-    const one = { industry: "bank", deployment: "installed", hosting: "both", residency: "yes", regions: "some", reporting: "yes", audit_cycle: "own" };
+    const one = { industry: "bank", deployment: "installed", hosting: "both", residency: "yes", regions: "some", reporting: "yes", audit_cycle: "own", onegrc_name: "own" };
     for (const q of g.questions) {
       if (!await at(page, q.id).count()) { want[q.id] = null; continue; }
       if (q.type === "one") { const v = one[q.id] || q.options[0].value; await pick(page, q.id, v); want[q.id] = v; }
@@ -97,7 +97,7 @@ test("every question can be answered, and every answer arrives", async ({ page }
     const r = rows.find(x => x[1] === id);
     if (v === null) expect(r, id).toBeUndefined(); else { expect(r[4], id).toBe(v); expect(r[5], id).toBe("Asha Rao"); expect(plain).toContain(Q[id].label); }
   }
-  expect(Object.values(want).filter(v => v !== null).length).toBeGreaterThan(80);
+  expect(Object.entries(want).filter(([, v]) => v === null).map(([id]) => id)).toEqual([]);
 });
 
 test("a hostile text in every field stays a text, in the page, both files and a file opened again", async ({ page }) => {
@@ -243,6 +243,36 @@ test("a file saved with version 1 opens whole, and the page says nothing wrong",
   await expect(page.locator(".note.bad")).toHaveCount(0); await expect(page.locator(".note")).toContainText(Q.fiscal_year.label);
   const rows = Object.fromEntries(readCsv((await get(page, T.download_csv)).text).map(r => [r[1], r[4]]));
   expect(rows).toMatchObject({ form: DEF.version, legal_name: "Old Ltd", laptops_windows: "unknown", frameworks: "soc2", next_audit_date: "2027-02-01", reporting_which: "CERT-In, 6 hours", frequency: "daily", other: "Hello", news_releases: "yes", fiscal_year: "" });
+});
+
+test("a file saved with version 2 opens whole, with the numbers of today", async ({ page }) => {
+  const by = { by: 0, at: "2026-12-30T04:00:00Z" }, old = { legal_name: { v: "Two Ltd", ...by }, deployment: { v: "installed", ...by }, hosting: { v: "own", ...by }, snmp: { v: "some", ...by }, virtualisation: { v: ["kvm"], ...by }, tools: { v: ["edr"], ...by }, tools_names: { v: "Defender", ...by }, webapps: { v: "4", ...by }, publicips: { v: "9", ...by }, fiscal_year: { v: "apr", ...by } };
+  await page.goto(URL0);
+  await page.locator("input[type=file]").setInputFiles({ name: "x.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify({ format: "onegrc-onboarding", version: "2", saved: by.at, people: [{ name: "Asha Rao", role: "Founder", email: "asha@example.com" }], answers: old })) });
+  await expect(page.locator(".note")).toContainText("Asha Rao"); await expect(page.locator(".note.bad")).toHaveCount(0);
+  await iAm(page, ["Asha Rao", "Founder", "asha@example.com"]); await page.locator('nav a[href="#/finish"]').click();
+  await expect(page.locator(".note.bad")).toHaveCount(0);
+  const rows = Object.fromEntries(readCsv((await get(page, T.download_csv)).text).map(r => [r[1], r]));
+  for (const [id, a] of Object.entries(old)) { expect(rows[id][4], id).toBe([].concat(a.v).join("; ")); expect(rows[id][0], id).toBe(Q[id].number); }
+  expect(rows.netmodels[4]).toBe(""); expect(rows.front[4]).toBe("");
+});
+
+test("the certificate and the DNS record are asked for an own name or an own server alone", async ({ page }) => {
+  await begin(page); await go(page, "deployment");
+  const seen = async (...n) => { for (const [i, id] of ["onegrc_name_wish", "onegrc_cert", "dns_contact"].entries()) await expect(at(page, id), id).toHaveCount(n[i]); };
+  await seen(0, 0, 0);
+  await pick(page, "deployment", "hosted"); await pick(page, "onegrc_name", "onegrc"); await seen(1, 0, 0);
+  await pick(page, "onegrc_name", "own"); await seen(1, 1, 1);
+  await pick(page, "onegrc_name", "unsure"); await seen(0, 0, 0);
+  await pick(page, "deployment", "installed"); await seen(0, 1, 1);
+});
+
+test("the start page says how many questions must be answered, and the form asks as many", async ({ page }) => {
+  await page.goto(URL0); const said = (await page.locator("main ul li").first().textContent()).match(/\d+/g).map(Number);
+  await begin(page); const need = () => page.locator(".need").count();
+  const required = async () => { let n = 0; for (const a of await page.locator("nav a[href*=part]").all()) { await a.click(); await expect(a).toHaveAttribute("aria-current", "step"); n += await need(); } return n; };
+  const least = await required(); await go(page, "deployment"); await pick(page, "hosting", "both"); const most = await required();
+  expect(said).toEqual([L.questions(DEF).length, least, most]);
 });
 
 test("the period of an audit is asked only when it is not the financial year", async ({ page }) => {
