@@ -1,6 +1,6 @@
 /* Made by make.js from content.json and words.json. Change those. */
 window.ONB = {
- "version": "1",
+ "version": "2",
  "groups": [
   {
    "id": "company",
@@ -1889,6 +1889,276 @@ window.ONB = {
      "number": "9.6"
     },
     {
+     "id": "fiscal_year",
+     "label": "Which financial year do you follow?",
+     "help": "",
+     "type": "one",
+     "required": true,
+     "show": null,
+     "use": "We plan your frameworks, reviews and audits by this cycle.",
+     "who": "Finance lead",
+     "options": [
+      {
+       "value": "apr",
+       "label": "April to March"
+      },
+      {
+       "value": "jan",
+       "label": "January to December"
+      },
+      {
+       "value": "jul",
+       "label": "July to June"
+      },
+      {
+       "value": "oct",
+       "label": "October to September"
+      },
+      {
+       "value": "other",
+       "label": "Other months",
+       "other": true
+      }
+     ],
+     "number": "9.7"
+    },
+    {
+     "id": "audit_cycle",
+     "label": "Does your audit follow the financial year?",
+     "help": "",
+     "type": "one",
+     "required": false,
+     "show": null,
+     "use": "An audit looks at a fixed period, and the evidence has to be from it.",
+     "who": "Compliance lead",
+     "options": [
+      {
+       "value": "yes",
+       "label": "Yes"
+      },
+      {
+       "value": "own",
+       "label": "No, it has a period of its own"
+      },
+      {
+       "value": "none",
+       "label": "We have no audit yet"
+      },
+      {
+       "value": "unsure",
+       "label": "Not sure"
+      }
+     ],
+     "number": "9.8"
+    },
+    {
+     "id": "audit_from",
+     "label": "First day of the audit period",
+     "help": "",
+     "type": "date",
+     "required": false,
+     "show": {
+      "any": [
+       {
+        "q": "audit_cycle",
+        "has": [
+         "own"
+        ]
+       }
+      ]
+     },
+     "use": "We collect the evidence for this period.",
+     "who": "Compliance lead",
+     "number": "9.9"
+    },
+    {
+     "id": "audit_to",
+     "label": "Last day of the audit period",
+     "help": "",
+     "type": "date",
+     "required": false,
+     "show": {
+      "any": [
+       {
+        "q": "audit_cycle",
+        "has": [
+         "own"
+        ]
+       }
+      ]
+     },
+     "use": "We collect the evidence for this period.",
+     "who": "Compliance lead",
+     "number": "9.10"
+    },
+    {
+     "id": "audit_repeat",
+     "label": "How often do outside auditors check you?",
+     "help": "",
+     "type": "one",
+     "required": false,
+     "show": null,
+     "use": "We plan the work so that it is ready before each audit.",
+     "who": "Compliance lead",
+     "options": [
+      {
+       "value": "yearly",
+       "label": "Every year"
+      },
+      {
+       "value": "halfyearly",
+       "label": "Every half year"
+      },
+      {
+       "value": "less",
+       "label": "Less often"
+      },
+      {
+       "value": "never",
+       "label": "Never so far"
+      },
+      {
+       "value": "unsure",
+       "label": "Not sure"
+      }
+     ],
+     "number": "9.11"
+    },
+    {
+     "id": "auditor_firm",
+     "label": "Which firm audits you, if it is decided?",
+     "help": "",
+     "type": "text",
+     "required": false,
+     "show": null,
+     "use": "We plan with you what the auditors will need to see.",
+     "who": "Compliance lead",
+     "number": "9.12"
+    },
+    {
+     "id": "audit_scope",
+     "label": "Which products, offices or companies does the audit cover?",
+     "help": "",
+     "type": "longtext",
+     "required": false,
+     "show": null,
+     "use": "OneGRC should look after these first.",
+     "who": "Compliance lead",
+     "number": "9.13"
+    },
+    {
+     "id": "reviews",
+     "label": "How often do you review access rights, risks and policies?",
+     "help": "",
+     "type": "one",
+     "required": false,
+     "show": null,
+     "use": "We set the dates of your reviews by it.",
+     "who": "Compliance lead",
+     "options": [
+      {
+       "value": "quarterly",
+       "label": "Every quarter"
+      },
+      {
+       "value": "halfyearly",
+       "label": "Every half year"
+      },
+      {
+       "value": "yearly",
+       "label": "Every year"
+      },
+      {
+       "value": "nofixed",
+       "label": "No fixed time"
+      },
+      {
+       "value": "unsure",
+       "label": "Not sure"
+      }
+     ],
+     "number": "9.14"
+    },
+    {
+     "id": "sensitive",
+     "label": "Which of these kinds of data do you hold?",
+     "help": "",
+     "type": "many",
+     "required": false,
+     "show": null,
+     "use": "Some rules apply only to certain data.",
+     "who": "Compliance lead",
+     "options": [
+      {
+       "value": "customers",
+       "label": "Personal data of customers"
+      },
+      {
+       "value": "staff",
+       "label": "Personal data of staff"
+      },
+      {
+       "value": "children",
+       "label": "Data of children"
+      },
+      {
+       "value": "health",
+       "label": "Health data"
+      },
+      {
+       "value": "cards",
+       "label": "Payment card data"
+      },
+      {
+       "value": "none",
+       "label": "None of these"
+      },
+      {
+       "value": "unsure",
+       "label": "Not sure"
+      }
+     ],
+     "number": "9.15"
+    },
+    {
+     "id": "records_today",
+     "label": "Where do you keep policies, risks and evidence today?",
+     "help": "",
+     "type": "many",
+     "required": false,
+     "show": null,
+     "use": "It tells us how much work the start will be.",
+     "who": "Compliance lead",
+     "options": [
+      {
+       "value": "grc",
+       "label": "Another GRC tool"
+      },
+      {
+       "value": "sheets",
+       "label": "Spreadsheets"
+      },
+      {
+       "value": "drive",
+       "label": "A shared drive"
+      },
+      {
+       "value": "paper",
+       "label": "On paper"
+      },
+      {
+       "value": "nothing",
+       "label": "Nothing written yet"
+      },
+      {
+       "value": "other",
+       "label": "Other",
+       "other": true
+      }
+     ],
+     "number": "9.16"
+    },
+    {
      "id": "next_audit",
      "label": "Your next audit: which framework?",
      "help": "",
@@ -1897,7 +2167,7 @@ window.ONB = {
      "show": null,
      "use": "We begin with what has to be ready first.",
      "who": "Compliance lead",
-     "number": "9.7"
+     "number": "9.17"
     },
     {
      "id": "next_audit_date",
@@ -1908,7 +2178,7 @@ window.ONB = {
      "show": null,
      "use": "We begin with what has to be ready first.",
      "who": "Compliance lead",
-     "number": "9.8"
+     "number": "9.18"
     },
     {
      "id": "reporting",
@@ -1933,7 +2203,7 @@ window.ONB = {
        "label": "Not sure"
       }
      ],
-     "number": "9.9"
+     "number": "9.19"
     },
     {
      "id": "reporting_which",
@@ -1953,7 +2223,7 @@ window.ONB = {
      },
      "use": "We set the deadline with you.",
      "who": "Compliance lead",
-     "number": "9.10"
+     "number": "9.20"
     },
     {
      "id": "ai",
@@ -1978,7 +2248,7 @@ window.ONB = {
        "label": "Not sure"
       }
      ],
-     "number": "9.11"
+     "number": "9.21"
     }
    ],
    "number": "9"
@@ -2030,6 +2300,17 @@ window.ONB = {
      "number": "10.2"
     },
     {
+     "id": "no_scan",
+     "label": "When must scans not run?",
+     "help": "For example at the end of a month or on the days of a big sale.",
+     "type": "text",
+     "required": false,
+     "show": null,
+     "use": "We plan the scans with you around these times.",
+     "who": "IT lead",
+     "number": "10.3"
+    },
+    {
      "id": "support",
      "label": "When do your people need our help?",
      "help": "",
@@ -2052,7 +2333,59 @@ window.ONB = {
        "label": "Day and night"
       }
      ],
-     "number": "10.3"
+     "number": "10.4"
+    },
+    {
+     "id": "work_time",
+     "label": "Your time zone and working hours",
+     "help": "For example India, Monday to Friday, 9:30 to 18:30.",
+     "type": "text",
+     "required": false,
+     "show": null,
+     "use": "We plan scans and support around them.",
+     "who": "Founder",
+     "number": "10.5"
+    },
+    {
+     "id": "before_signing",
+     "label": "What does your company need before it can sign?",
+     "help": "",
+     "type": "many",
+     "required": false,
+     "show": null,
+     "use": "These papers often take longer than the setup.",
+     "who": "Founder, finance or legal",
+     "options": [
+      {
+       "value": "nda",
+       "label": "Non-disclosure agreement"
+      },
+      {
+       "value": "dpa",
+       "label": "Data processing agreement"
+      },
+      {
+       "value": "questions",
+       "label": "Our answers to your security questions"
+      },
+      {
+       "value": "supplier",
+       "label": "Registration as a supplier"
+      },
+      {
+       "value": "po",
+       "label": "Purchase order"
+      },
+      {
+       "value": "none",
+       "label": "Nothing special"
+      },
+      {
+       "value": "unsure",
+       "label": "Not sure"
+      }
+     ],
+     "number": "10.6"
     },
     {
      "id": "other",
@@ -2063,7 +2396,7 @@ window.ONB = {
      "show": null,
      "use": "A person reads it.",
      "who": "Founder",
-     "number": "10.4"
+     "number": "10.7"
     },
     {
      "id": "news_releases",
@@ -2074,7 +2407,7 @@ window.ONB = {
      "show": null,
      "use": "",
      "who": "The person who fills in this part",
-     "number": "10.5"
+     "number": "10.8"
     },
     {
      "id": "news_marketing",
@@ -2085,7 +2418,7 @@ window.ONB = {
      "show": null,
      "use": "",
      "who": "The person who fills in this part",
-     "number": "10.6"
+     "number": "10.9"
     }
    ],
    "number": "10"
